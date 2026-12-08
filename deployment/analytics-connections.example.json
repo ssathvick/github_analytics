@@ -1,0 +1,10 @@
+{
+  "enabled_sources": ["Modern registry", "PBMS", "Approval workflows", "Bridge"],
+  "sources": {
+    "register": {"host": "registry-db.example.org", "dbname": "register", "user": "g2p_analytics_reader", "sslmode": "verify-full"},
+    "pbmsdb": {"host": "pbms-db.example.org", "dbname": "pbmsdb", "user": "g2p_analytics_reader", "sslmode": "verify-full"},
+    "awe": {"host": "awe-db.example.org", "dbname": "awe", "user": "g2p_analytics_reader", "sslmode": "verify-full"},
+    "bridge_db": {"host": "bridge-db.example.org", "dbname": "bridge_db", "user": "g2p_analytics_reader", "sslmode": "verify-full"}
+  },
+  "reporting": {"host": "reporting-db.example.org", "dbname": "g2p_analytics", "user": "g2p_analytics_writer", "sslmode": "verify-full"}
+}

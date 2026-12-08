@@ -1,0 +1,11 @@
+{
+  "workspace": "/registration/workspace",
+  "review": "/registration/workspace",
+  "intake": "/registration/",
+  "knowledge": "/registration/knowledge",
+  "knowledge:editorial_status": "/registration/knowledge/admin",
+  "register": "https://registry.example.org/",
+  "pbms": "https://pbms.example.org/",
+  "beneficiary": "https://beneficiary.example.org/",
+  "superset": "https://analytics.example.org/superset/dashboard/openg2p-analytics/"
+}

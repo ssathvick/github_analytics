@@ -1,0 +1,17 @@
+[Unit]
+Description=Collect OpenG2P operations and knowledge analytics
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=openg2p
+Group=openg2p
+WorkingDirectory=/opt/openg2p/registration
+Environment=G2P_ANALYTICS_CONFIG=/etc/g2p-analytics/connections.json
+Environment=IQS_REGISTRATION_ROOT=/opt/openg2p/registration
+Environment=PGPASSFILE=/etc/g2p-analytics/pgpass
+ExecStart=/opt/openg2p/registration-venv/bin/python /opt/openg2p/registration/analytics_sources.py
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true

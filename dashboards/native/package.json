@@ -1,0 +1,1 @@
+{"name":"openg2p-analytics-dashboards","private":true,"version":"1.0.0","scripts":{"build":"node build.cjs"},"dependencies":{"react":"19.2.7","react-dom":"19.2.7"},"devDependencies":{"esbuild":"0.25.12"}}

@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+node_modules/
+dist/
+*.sqlite*
+*.local.json
+analytics-connections.json
+*.log

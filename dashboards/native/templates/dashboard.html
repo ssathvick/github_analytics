@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OpenG2P analytics dashboards</title>
+  <link rel="stylesheet" href="{{prefix}}/static/dashboard.css">
+</head>
+<body>
+  <div id="dashboard-root" data-csrf="{{csrf}}"></div>
+  <script id="dashboard-data" type="application/json">{{report|tojson}}</script>
+  <script defer src="{{prefix}}/static/dashboard.js"></script>
+  <noscript><a href="{{prefix}}/analytics?view=details">Read the detailed report</a>.</noscript>
+</body>
+</html>

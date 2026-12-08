@@ -1,0 +1,23 @@
+{
+  "slug": "openg2p-analytics",
+  "title": "OpenG2P operations and knowledge analytics",
+  "schema": "g2p_reporting",
+  "refresh_seconds": 900,
+  "charts": [
+    {
+      "title": "Operational source measures",
+      "dataset": "source_freshness",
+      "columns": ["source", "metric", "label", "value", "refreshed_at", "stale"]
+    },
+    {
+      "title": "Knowledge publishing status",
+      "dataset": "knowledge_governance",
+      "columns": ["module", "status", "articles", "live", "refreshed_at"]
+    },
+    {
+      "title": "Knowledge daily usage and feedback",
+      "dataset": "knowledge_daily_usage",
+      "columns": ["day", "module", "article", "version", "event_name", "helpful", "events", "zero_results"]
+    }
+  ]
+}
