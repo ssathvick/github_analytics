@@ -7,7 +7,7 @@ This repository packages analytics for OORU’s OpenG2P implementation. **Dashbo
 | Operations | Intake, application status, review backlog, integration exceptions, native Registry and PBMS status, completed approval turnaround, Bridge instruction status, and configured service measures. |
 | Knowledge | Live guidance, editorial backlog, versioned guide opens, searches with no results, helpfulness, review turnaround and the most opened contextual guides at their current published version. |
 
-[Illustrated implementation guide](docs/OORU-OpenG2P-Analytics-Implementation-Guide.pdf) · [Metrics and acceptance checklist](docs/metrics-and-acceptance.md)
+[Illustrated implementation guide](docs/OORU-OpenG2P-Analytics-Implementation-Guide.pdf) · [Using the dashboards](#using-the-dashboards) · [Metrics and acceptance checklist](docs/metrics-and-acceptance.md)
 
 ## Repository map
 
@@ -123,6 +123,34 @@ Use the published version, even when a newer draft exists. When attaching the da
 2. In the tested Superset baseline (4.0.1), supply `G2P_SUPERSET_REPORTING_URI` through the secret store as a PostgreSQL URI for `g2p_analytics_reader`, e.g. `postgresql+psycopg2://g2p_analytics_reader@reporting-db.example.org/g2p_analytics?sslmode=verify-full`. Configure credential resolution separately. Run `python dashboards/superset/configure.py` from the target Superset Python environment with `dashboard.json` beside it. The installer registers one draft dashboard and three charts. If the dashboard already exists, export its metadata before reapplying the bundled layout.
 3. On other Superset versions, create the database connection, three datasets and table charts through its UI using `dashboards/superset/dashboard.json`. Use the dataset columns and put all three charts on one dashboard. Assign the intended audience through the instance’s access controls, verify with an unauthorized test account, and publish when accepted. The installer also supports `--publish`. [Superset first dashboard guide](https://superset.apache.org/docs/using-superset/creating-your-first-dashboard/)
 4. Check the repository’s [PBMS integration instructions](dashboards/pbms/README.md) if OORU uses the matching programme approval-flow addon and wants the separate programme coverage map.
+
+## Using the dashboards
+
+### Native OpenG2P operations
+
+1. Sign in to the OORU registration gateway with a staff account and open **Analytics** at `/registration/analytics`. Start in **Platform overview**, or use **Find a service** to open the authorized service you want to review.
+2. On the overview and intake views, select **Intake state / FCT** or **Intake programme** to focus the registration, application and backlog counts. Use **Clear filters** to return to the full intake view. Each connected service keeps its own reporting scope.
+3. Read the source timestamp before acting on a number. **Refresh report** requests a fresh collection. If the source is stale or its refresh failed, record the timestamp shown and check with the reporting owner.
+4. Select **Table** on supported charts to compare exact values. Select a linked chart category or **Explore** card to open the related workflow. The destination applies its own permissions and filters.
+
+### Knowledge analytics and CSV
+
+1. In **Analytics**, choose **Knowledge library** to see published guides, the review backlog, recent guide opens and recorded helpfulness.
+2. Open **Detailed reports & exports**, or go to `/registration/analytics?view=details`. Set **Knowledge service**, **Knowledge events from**, and **Through**, then select **Apply filters**. The dates apply to usage and editorial decisions. The live guidance and backlog cards show current counts.
+3. Use **Usage by published version** to compare guide opens and votes for an exact article and version. Use **Most opened contextual guides** to see the context key and Help level for the current published version.
+4. If your account has supervisor or intake reviewer access, choose **Export aggregate CSV** from the detailed report. The export contains aggregate measures for the selected filters.
+
+### Superset reporting
+
+1. In the OORU Superset instance, open **OpenG2P operations and knowledge analytics** from **Dashboards**, or use **Superset reporting** from the native detailed report if the link is configured.
+2. Read **Operational source measures** by source, metric and label. Check `refreshed_at` and `stale` before using the value. Use **Knowledge publishing status** to compare editorial states by service.
+3. In **Knowledge daily usage and feedback**, match the UTC day, article ID and version before comparing recorded events. For service and date filtering on the knowledge report, use the native detailed report.
+
+### PBMS programme coverage
+
+1. Open **Programme analytics** in PBMS using an account authorized for the programme. Select the **Programme** and **Cycle** to load its list snapshot.
+2. Use **Included beneficiaries** as the map measure, or choose **Calculated entitlement · NGN** for a disbursement cycle. Use **Refresh analytics** to reload the selected cycle.
+3. Select a state on the map, with the **State / FCT** selector, or in **State breakdown**. Compare mapped beneficiaries plus **Unmapped location** with the included total. Use the reconciliation workflow for settlement status.
 
 ## 7. Verify and roll back
 
